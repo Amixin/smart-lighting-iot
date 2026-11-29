@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Lighting Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="container">
+
+        <header>
+            <div>
+                <h1>Smart Lighting</h1>
+                <p>ESP8266 | IoT Web Dashboard</p>
+            </div>
+            <span class="online">Simulácia online</span>
+        </header>
+
+        <h2>Monitorovanie zariadenia</h2>
+
+        <section class="sensors">
+
+            <article class="card">
+                <h3>Osvetlenosť</h3>
+                <p class="value">
+                    <span id="lux">0</span> lx
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Teplota</h3>
+                <p class="value">
+                    <span id="temperature">0</span> °C
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Príkon</h3>
+                <p class="value">
+                    <span id="power">0</span> W
+                </p>
+            </article>
+
+        </section>
+
+        <h2>Ovládanie osvetlenia</h2>
+
+        <section class="controls">
+
+            <article class="card">
+                <h3>Hlavné osvetlenie</h3>
+                <p id="mainStatus">Vypnuté</p>
+
+                <button id="mainLight" type="button"
+                        aria-pressed="false">
+                    Zapnúť
+                </button>
+            </article>
+
+            <article class="card">
+                <h3>Doplnkové osvetlenie</h3>
+                <p id="extraStatus">Vypnuté</p>
+
+                <button id="extraLight" type="button"
+                        aria-pressed="false">
+                    Zapnúť
+                </button>
+            </article>
+
+            <article class="card brightness-card">
+                <h3>Regulácia jasu</h3>
+
+                <label for="brightness">
+                    Jas hlavného osvetlenia:
+                    <span id="brightnessValue">50</span> %
+                </label>
+
+                <input type="range"
+                       id="brightness"
+                       min="0"
+                       max="100"
+                       step="1"
+                       value="50">
+            </article>
+
+        </section>
+
+        <section class="card json-card">
+            <details>
+                <summary>JSON – stav zariadenia</summary>
+                <pre id="jsonState"></pre>
+            </details>
+        </section>
+
+        <footer>
+            <p>Režim: softvérová simulácia ESP8266</p>
+            <p>
+                Posledná aktualizácia:
+                <span id="lastUpdate">--:--:--</span>
+            </p>
+        </footer>
+
+    </main>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

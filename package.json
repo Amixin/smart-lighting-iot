@@ -1,0 +1,11 @@
+{
+    "name": "smart-lighting-iot",
+    "version": "1.0.0",
+    "description": "IoT dashboard na riadenie osvetlenia pomocou ESP8266",
+    "type": "module",
+    "private": true,
+    "scripts": {
+        "check": "node --check data/device.js && node --check data/app.js",
+        "test": "node --test tests/device.test.js"
+    }
+}

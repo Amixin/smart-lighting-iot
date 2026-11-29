@@ -30,3 +30,34 @@ export function calculateReadings(state) {
         updatedAt: new Date().toISOString()
     };
 }
+// Zapnutie a vypnutie osvetlenia
+export function setLight(state, light, value) {
+    if (!["mainLight", "extraLight"].includes(light)) {
+        throw new Error("Nezname osvetlenie");
+    }
+
+    if (typeof value !== "boolean") {
+        throw new TypeError("Neplatny stav osvetlenia");
+    }
+
+    return calculateReadings({
+        ...state,
+        [light]: value
+    });
+}
+
+// Nastavenie jasu a kontrola vstupnych hodnot
+export function setBrightness(state, value) {
+    if (!Number.isInteger(value)) {
+        throw new TypeError("Jas musi byt cele cislo");
+    }
+
+    if (value < 0 || value > 100) {
+        throw new RangeError("Jas musi byt v rozsahu 0-100");
+    }
+
+    return calculateReadings({
+        ...state,
+        brightness: value
+    });
+}

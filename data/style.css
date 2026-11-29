@@ -1,0 +1,162 @@
+/* Zakladne nastavenia stranky */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+/* Hlavicka weboveho rozhrania */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 34px;
+}
+
+header p {
+    color: #94a3b8;
+}
+
+.online {
+    background: #14532d;
+    color: #86efac;
+    padding: 10px 18px;
+    border-radius: 20px;
+}
+
+h2 {
+    margin-top: 35px;
+    font-size: 22px;
+}
+
+/* Rozlozenie meranych velicin */
+.sensors {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Rozlozenie ovladacich prvkov */
+.controls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* Vzhlad informacnych kariet */
+.card {
+    padding: 25px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px #0003;
+}
+
+.card h3 {
+    margin-top: 0;
+    color: #cbd5e1;
+}
+
+.value {
+    margin-bottom: 0;
+    font-size: 32px;
+    font-weight: bold;
+    color: #fbbf24;
+}
+
+/* Ovladacie tlacidla */
+button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: #475569;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button.active {
+    background: #15803d;
+}
+
+button:hover {
+    filter: brightness(1.15);
+}
+
+button:focus-visible {
+    outline: 3px solid #fbbf24;
+}
+
+/* Regulacia jasu */
+.brightness-card {
+    grid-column: 1 / -1;
+}
+
+input[type="range"] {
+    width: 100%;
+    margin: 25px 0 5px;
+    accent-color: #fbbf24;
+    cursor: pointer;
+}
+
+/* Zobrazenie JSON udajov */
+.json-card {
+    margin-top: 20px;
+}
+
+pre {
+    overflow-x: auto;
+    color: #86efac;
+}
+
+summary {
+    cursor: pointer;
+}
+
+/* Paticka stranky */
+footer {
+    margin-top: 30px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* Responzivny dizajn pre mobilne zariadenia */
+@media (max-width: 650px) {
+    .container {
+        padding: 15px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .sensors,
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+}

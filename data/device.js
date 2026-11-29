@@ -61,3 +61,33 @@ export function setBrightness(state, value) {
         brightness: value
     });
 }
+// Obmedzenie hodnoty na povoleny rozsah
+function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+}
+
+// Simulacia zmien hodnot senzorov
+export function simulateSensors(state, random = Math.random) {
+    const ambient = clamp(
+        state.ambient + (random() - 0.5) * 30,
+        0,
+        800
+    );
+
+    const temperature = clamp(
+        state.temperature + (random() - 0.5) * 0.4,
+        15,
+        35
+    );
+
+    return calculateReadings({
+        ...state,
+        ambient: Math.round(ambient),
+        temperature: Number(temperature.toFixed(1))
+    });
+}
+
+// Prevod stavu zariadenia do formatu JSON
+export function getStateJSON(state) {
+    return JSON.stringify(state);
+}

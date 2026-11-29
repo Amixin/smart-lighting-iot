@@ -1,2 +1,5 @@
-# smart-lighting-iot
-DescriptionIoT web dashboard na monitorovanie a riadenie osvetlenia pomocou ESP8266.
+# Smart Lighting – IoT Dashboard
+
+Autor: Oleksandr Ordatii
+
+Webové používateľské rozhranie určené na monitorovanie a riadenie inteligentného osvetlenia pomocou ESP8266.
